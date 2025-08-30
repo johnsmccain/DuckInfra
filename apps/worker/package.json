@@ -1,0 +1,45 @@
+{
+  "name": "@duckinfra/worker",
+  "version": "1.0.0",
+  "description": "Provider node worker for DuckInfra decentralized AI infrastructure",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix"
+  },
+  "dependencies": {
+    "@duckinfra/sdk": "workspace:*",
+    "dotenv": "^16.3.0",
+    "winston": "^3.11.0",
+    "node-cron": "^3.0.3",
+    "axios": "^1.6.0",
+    "onnxruntime-node": "^1.16.0",
+    "@huggingface/inference": "^2.6.0",
+    "telegraf": "^4.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/jest": "^29.5.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "worker",
+    "provider",
+    "ai",
+    "inference",
+    "duckinfra"
+  ],
+  "author": "DuckInfra Team",
+  "license": "MIT"
+}

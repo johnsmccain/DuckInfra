@@ -1,0 +1,25 @@
+{
+  "name": "@duckinfra/contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for DuckInfra decentralized AI infrastructure",
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test",
+    "test:gas": "forge test --gas-report",
+    "deploy": "forge script script/Deploy.s.sol --rpc-url $DUCKCHAIN_RPC_URL --broadcast",
+    "deploy:local": "forge script script/Deploy.s.sol --rpc-url http://localhost:8545 --broadcast",
+    "verify": "forge verify-contract",
+    "fmt": "forge fmt",
+    "doc": "forge doc"
+  },
+  "devDependencies": {
+    "forge-std": "^1.7.1"
+  },
+  "keywords": [
+    "solidity",
+    "smart-contracts",
+    "duckchain",
+    "ai",
+    "decentralized"
+  ]
+}

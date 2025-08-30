@@ -1,0 +1,49 @@
+{
+  "name": "duckinfra",
+  "version": "1.0.0",
+  "description": "Decentralized AI Infrastructure for DuckChain x AWS Hackathon",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:worker\" \"npm run dev:federator\"",
+    "dev:web": "cd apps/web && npm run dev",
+    "dev:worker": "cd apps/worker && npm run dev",
+    "dev:federator": "cd apps/federator && python coordinator.py",
+    "build": "npm run build:contracts && npm run build:sdk && npm run build:web && npm run build:worker",
+    "build:contracts": "cd packages/contracts && forge build",
+    "build:sdk": "cd packages/sdk && npm run build",
+    "build:web": "cd apps/web && npm run build",
+    "build:worker": "cd apps/worker && npm run build",
+    "test": "npm run test:contracts && npm run test:sdk && npm run test:worker && npm run test:federator",
+    "test:contracts": "cd packages/contracts && forge test",
+    "test:sdk": "cd packages/sdk && npm test",
+    "test:worker": "cd apps/worker && npm test",
+    "test:federator": "cd apps/federator && python -m pytest tests/",
+    "test:integration": "npm run test:contracts && npm run test:worker",
+    "deploy:contracts": "cd packages/contracts && forge script script/Deploy.s.sol --rpc-url $DUCKCHAIN_RPC_URL --broadcast",
+    "deploy:aws": "cd infra/aws-cdk && npm run deploy",
+    "setup": "npm install && cd packages/contracts && forge install && cd ../../apps/federator && pip install -r requirements.txt"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "keywords": [
+    "blockchain",
+    "ai",
+    "federated-learning",
+    "decentralized",
+    "duckchain",
+    "aws",
+    "hackathon"
+  ],
+  "author": "DuckInfra Team",
+  "license": "MIT"
+}

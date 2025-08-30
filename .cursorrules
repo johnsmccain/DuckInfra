@@ -1,0 +1,129 @@
+
+# 🚀 Cursor Master Prompt: DuckChain x AWS Hack — Decentralized AI Infra Build
+
+You are an **AI pair programmer** inside Cursor. Your mission is to build a complete, production-ready hackathon project called **DuckInfra** for the **DuckChain x AWS Hackathon (AI Unchained, Aug 25 – Sep 1, 2025)**. The project must implement a **Decentralized AI Infra system** (DePIN + federated learning + verifiable inference) that uses **DuckChain** smart contracts, **\$DUCK token utility**, and **AWS services** for orchestration/audit. Deliver the entire system as a **monorepo** with working demos, tests, and deployment scripts.
+
+---
+
+## 🔑 Requirements
+
+### Core Features
+
+1. **On-chain Contracts (Solidity via Foundry)**
+
+   * `ComputeRegistry.sol`: register providers with \$DUCK staking, metadata, and capacity.
+   * `ModelRegistry.sol`: publish model metadata (IPFS/S3 artifact hashes, price in \$DUCK).
+   * `EscrowEngine.sol`: create jobs, escrow payments in \$DUCK, accept results, manage disputes/challenges, release funds.
+   * `Reputation.sol`: maintain provider reputations, slashing stakes for failed jobs.
+
+2. **Federated Learning**
+
+   * Use **Flower** framework (Python).
+   * Run multiple worker nodes (simulated locally in Docker) to train/update a model collaboratively.
+   * Upload aggregated model weights to IPFS and register via `ModelRegistry`.
+
+3. **Provider Node (Worker)**
+
+   * Node.js/TypeScript service that:
+
+     * Watches `JobCreated` events.
+     * Downloads model from IPFS/S3.
+     * Runs inference (tiny HuggingFace or ONNX model).
+     * Signs and submits results via `EscrowEngine`.
+
+4. **Verifiable Execution / Challenge Flow**
+
+   * Provider signs results.
+   * `EscrowEngine` enforces a challenge window where challengers can request recompute on AWS.
+   * Failed verification → provider stake slashed, challenger rewarded.
+
+5. **Frontend (Next.js 15)**
+
+   * Buyer flow: browse models, create inference job, pay in \$DUCK.
+   * Provider dashboard: register, stake, accept jobs, view reputation.
+   * Job explorer: show logs, disputes, settlements.
+   * Integrate Viem/Wagmi for wallet.
+
+6. **AWS Orchestration**
+
+   * CDK (TypeScript) for infra.
+   * Step Functions + Fargate/ECS: orchestrate federated rounds and replay audits.
+   * S3 for model artifacts, DynamoDB for metadata caching.
+   * Use Bedrock or SageMaker as trusted fallback for demo inference/audit.
+
+7. **Indexing & Notifications**
+
+   * SubQuery (DuckChain-compatible) to index on-chain events.
+   * Telegram bot (Telegraf) to notify providers of new jobs and disputes.
+
+---
+
+## 🏗 Monorepo Structure
+
+```
+duckinfra/
+  apps/
+    web/           # Next.js frontend
+    worker/        # Provider node (Node.js/TS)
+    federator/     # Flower coordinator + workers (Python)
+  packages/
+    contracts/     # Foundry contracts
+    sdk/           # TypeScript SDK for contracts + APIs
+  infra/
+    aws-cdk/       # AWS infra for Step Functions, S3, ECS, etc.
+  docs/
+    README.md      # Pitch + instructions
+```
+
+---
+
+## ⚡ Tech Stack
+
+* **Contracts:** Solidity + Foundry
+* **Federated Learning:** Python + Flower
+* **Backend & Provider Node:** Node.js (TypeScript)
+* **Frontend:** Next.js 15 + Viem/Wagmi
+* **Storage:** IPFS (nft.storage for hackathon) + AWS S3 hot cache
+* **Infra:** AWS CDK + Step Functions + ECS/Fargate
+* **Indexer:** SubQuery
+* **Messaging:** Telegram bot (Telegraf)
+
+---
+
+## ✅ Deliverables
+
+1. Fully working repo with contracts, frontend, backend, federator, AWS infra, and Telegram bot.
+2. Integration tests covering: provider registration, model registration, job lifecycle, inference submission, settlement, slashing on dispute.
+3. Demo script:
+
+   * Register provider + stake \$DUCK.
+   * Federated learning run → publish model.
+   * Buyer requests inference → provider executes.
+   * Settlement + optional challenge replay.
+   * Dashboard/Telegram show results.
+
+---
+
+## 📅 Timeline
+
+* **Day 1:** Repo + contracts scaffold + Foundry tests.
+* **Day 2:** Provider node + Flower federator simulation.
+* **Day 3:** EscrowEngine + attestations + challenge window.
+* **Day 4:** Next.js frontend + wallet integration.
+* **Day 5:** Indexer + Telegram bot.
+* **Day 6:** AWS Step Functions replay + polish.
+* **Day 7:** Record demo + finalize README + submission.
+
+---
+
+## 🎯 Instructions to Cursor
+
+* Always generate **production-ready code**, not stubs.
+* Write **tests** for all contracts and critical flows.
+* Assume **DuckChain is EVM-compatible**; use testnet deployment.
+* Prefer **modularity** (each package self-contained, easy to extend).
+* Add **README snippets** and **comments** explaining design decisions.
+* Prioritize **clarity, security, and speed** — hackathon MVP must work end-to-end.
+* Integrate **\$DUCK token utility** at every step (staking, payments, rewards).
+* If trade-offs arise, choose the **simplest verifiable approach** (e.g., replay audit instead of zkML).
+
